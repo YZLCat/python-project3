@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}刘中益的个人博客 · 首页{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">A STUDENT'S NOTEBOOK</p>
+    <h1>Hi, I'm 刘中益.</h1>
+    <p class="hero-lead">
+      I'm learning Python, building small things with Django, and writing down
+      what I figure out along the way.
+    </p>
+    <p class="hero-sub">
+      这里记录课程项目、调试笔记和偶尔的校园观察。写下来，是为了把问题想清楚，
+      也方便以后回头看看自己走了多远。
+    </p>
+    <div class="hero-tags" aria-label="博客主题">
+      <span class="tag">Python</span>
+      <span class="tag">Django</span>
+      <span class="tag">学习笔记</span>
+      <span class="tag">校园观察</span>
+    </div>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <!-- 手绘风格的书桌插画：代码窗口、叶片和一支笔。全部用内联 SVG 绘制。 -->
+    <svg viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg" role="img">
+      <defs>
+        <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F4DCC0"/>
+          <stop offset="1" stop-color="#E7BD92"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 背景的暖色圆与虚线圆环 -->
+      <circle cx="310" cy="146" r="128" fill="url(#sun)"/>
+      <circle cx="310" cy="146" r="104" fill="none" stroke="#F9EEDD" stroke-width="2" stroke-dasharray="3 9"/>
+
+      <!-- 倾斜的代码窗口卡片 -->
+      <g transform="rotate(-5 180 180)">
+        <rect x="48" y="102" width="252" height="172" rx="20" fill="#FFFDF8" stroke="#E5DAC6" stroke-width="2"/>
+        <rect x="48" y="102" width="252" height="40" rx="20" fill="#F1E8D8"/>
+        <circle cx="72" cy="122" r="5" fill="#C75B3F"/>
+        <circle cx="90" cy="122" r="5" fill="#E3B264"/>
+        <circle cx="108" cy="122" r="5" fill="#1E6E66"/>
+        <text x="132" y="127" font-family="Georgia, serif" font-size="12" fill="#7C7162">notebook.py</text>
+        <path d="M78 168 h58" stroke="#1E6E66" stroke-width="7" stroke-linecap="round"/>
+        <path d="M148 168 h56" stroke="#D8CDBA" stroke-width="7" stroke-linecap="round"/>
+        <path d="M78 196 h142" stroke="#E4DAC8" stroke-width="7" stroke-linecap="round"/>
+        <path d="M78 224 h96" stroke="#E4DAC8" stroke-width="7" stroke-linecap="round"/>
+        <path d="M186 224 h60" stroke="#C75B3F" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+        <path d="M78 252 h180" stroke="#E4DAC8" stroke-width="7" stroke-linecap="round"/>
+      </g>
+
+      <!-- 从左下角长出的叶片 -->
+      <g fill="none" stroke="#1E6E66" stroke-width="3" stroke-linecap="round">
+        <path d="M88 344 C 110 300, 132 268, 166 236"/>
+        <path d="M112 312 C 96 300, 84 300, 70 306"/>
+        <path d="M128 288 C 146 286, 158 292, 170 304"/>
+        <path d="M146 262 C 130 252, 118 250, 104 252"/>
+        <path d="M158 248 C 178 244, 190 246, 204 254"/>
+      </g>
+      <g fill="#1E6E66" opacity=".9">
+        <ellipse cx="76" cy="303" rx="17" ry="9" transform="rotate(-18 76 303)"/>
+        <ellipse cx="166" cy="299" rx="18" ry="9" transform="rotate(28 166 299)"/>
+        <ellipse cx="110" cy="255" rx="18" ry="9" transform="rotate(-12 110 255)"/>
+        <ellipse cx="198" cy="251" rx="18" ry="9" transform="rotate(22 198 251)"/>
+      </g>
+
+      <!-- 装饰性的笔触和小点 -->
+      <path d="M272 318 C 322 300, 372 302, 412 324" fill="none" stroke="#C75B3F" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+      <circle cx="418" cy="124" r="6" fill="#C75B3F" opacity=".8"/>
+      <circle cx="392" cy="84" r="3.5" fill="#1E6E66" opacity=".55"/>
+      <path d="M64 84 l10 -10 M64 74 l10 10" stroke="#C75B3F" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    </svg>
+  </div>
+</section>
+
+<section class="posts-section" aria-labelledby="posts-heading">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">LATEST WRITING</p>
+      <h2 id="posts-heading">最近的文字</h2>
+    </div>
+    <span class="post-count">{{ posts|length }} 篇文章 · 按时间倒序</span>
+  </div>
+
+  <div class="post-grid">
+    {% for post in posts %}
+      <article class="post-card">
+        <div class="post-card-top">
+          <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y 年 n 月 j 日" }}</time>
+          <span class="post-author">{{ post.author_name }}</span>
+        </div>
+        <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+        <p class="post-excerpt">{{ post.text|truncatechars:120 }}</p>
+        <div class="post-card-bottom">
+          <a class="read-more" href="{{ post.get_absolute_url }}">阅读全文 <span aria-hidden="true">→</span></a>
+          {% if user.is_authenticated and post.owner_id == user.id %}
+            <a class="edit-link" href="{% url 'blogs:edit_post' post.id %}">编辑</a>
+          {% endif %}
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty-state">
+        <h3>还没有文章</h3>
+        <p>登录后点击“写文章”，发布第一篇吧。</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

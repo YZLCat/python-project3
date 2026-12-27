@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}403 · 无权编辑 · 刘中益的博客{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <p class="error-code">403</p>
+  <h1>这里不能由你来修改</h1>
+  <p class="error-message">{{ exception|default:"只有文章的作者可以编辑这篇文章。" }}</p>
+  <p class="error-hint">
+    文章仍然可以公开阅读，但编辑表单只会交给它真正的作者。
+  </p>
+  <div class="form-actions form-actions-center">
+    <a class="button button-primary" href="{% url 'blogs:index' %}">返回首页</a>
+  </div>
+</section>
+{% endblock %}

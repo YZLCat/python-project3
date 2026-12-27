@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} · 刘中益的博客{% endblock %}
+
+{% block content %}
+<article class="post-page">
+  <a class="back-link" href="{% url 'blogs:index' %}">← 返回全部文章</a>
+
+  <header class="post-header">
+    <div class="post-meta">
+      <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y 年 n 月 j 日" }}</time>
+      <span aria-hidden="true">·</span>
+      <span>作者 {{ post.author_name }}</span>
+      {% if can_edit %}
+        <span class="owner-badge">你是作者</span>
+      {% endif %}
+    </div>
+    <h1>{{ post.title }}</h1>
+  </header>
+
+  <div class="post-body">
+    {{ post.text|linebreaks }}
+  </div>
+
+  <footer class="post-footer">
+    {% if can_edit %}
+      <a class="button button-primary" href="{% url 'blogs:edit_post' post.id %}">编辑这篇文章</a>
+    {% endif %}
+    <a class="button button-ghost" href="{% url 'blogs:index' %}">返回首页</a>
+  </footer>
+</article>
+{% endblock %}

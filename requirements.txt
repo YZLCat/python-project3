@@ -1,0 +1,5 @@
+# Project 3 dependencies (tested with Python 3.12.14)
+Django==5.2.20
+asgiref==3.14.0
+sqlparse==0.6.1
+tzdata==2026.6

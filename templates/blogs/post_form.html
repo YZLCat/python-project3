@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} · 刘中益的博客{% endblock %}
+
+{% block content %}
+<section class="form-page">
+  <div class="form-head">
+    <p class="eyebrow">{% if post %}EDIT POST{% else %}NEW POST{% endif %}</p>
+    <h1>{{ page_title }}</h1>
+    <p class="form-hint">
+      {% if post %}
+        只修改这一篇文章；保存后文章总数不变。
+      {% else %}
+        发布后，作者会自动设为当前登录用户。
+      {% endif %}
+    </p>
+  </div>
+
+  <form class="post-form" method="post" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="form-errors">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="field">
+      <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+      {{ form.title }}
+      {% for error in form.title.errors %}
+        <p class="field-error">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+    <div class="field">
+      <label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+      {{ form.text }}
+      {% for error in form.text.errors %}
+        <p class="field-error">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">
+        {% if post %}保存修改{% else %}发布文章{% endif %}
+      </button>
+      <a class="button button-ghost" href="{% if post %}{% url 'blogs:post_detail' post.id %}{% else %}{% url 'blogs:index' %}{% endif %}">取消</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

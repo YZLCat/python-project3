@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}刘中益的个人博客{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="{% url 'blogs:index' %}" aria-label="刘中益的个人博客首页">
+        <span class="brand-mark" aria-hidden="true">刘</span>
+        <span class="brand-text">
+          <strong>刘中益</strong>
+          <small>A personal notebook</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="{% url 'blogs:index' %}">首页</a>
+        {% if user.is_authenticated %}
+          <a class="nav-cta" href="{% url 'blogs:new_post' %}">写文章</a>
+          <span class="nav-user">你好，{{ user.get_full_name|default:user.get_username }}</span>
+          <form class="logout-form" method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="nav-link-button" type="submit">退出</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}">登录</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 刘中益 · Python 程序设计项目三</span>
+      <span>用 Django 亲手搭建 · 纯文本、无外部依赖</span>
+    </footer>
+  </div>
+</body>
+</html>

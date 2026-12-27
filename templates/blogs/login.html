@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}登录 · 刘中益的博客{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+  <div class="auth-card">
+    <p class="eyebrow">WELCOME BACK</p>
+    <h1>登录</h1>
+    <p class="auth-hint">
+      {% if next %}
+        登录后即可继续刚才的操作。
+      {% else %}
+        登录后可以发布文章，并编辑自己的文章。
+      {% endif %}
+    </p>
+
+    <form class="post-form" method="post" action="{% url 'login' %}" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="form-errors">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">用户名</label>
+        {{ form.username }}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.password.id_for_label }}">密码</label>
+        {{ form.password }}
+      </div>
+
+      <input type="hidden" name="next" value="{{ next }}">
+
+      <div class="form-actions">
+        <button class="button button-primary" type="submit">登录</button>
+        <a class="button button-ghost" href="{% url 'blogs:index' %}">回到首页</a>
+      </div>
+    </form>
+
+    <p class="auth-note">
+      游客无需登录即可阅读全部文章。演示账号见仓库中的 README.md。
+    </p>
+  </div>
+</section>
+{% endblock %}
